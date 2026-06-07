@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday & Anniversary, Regine 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Circular+Std:wght@400;700;900&family=Montserrat:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sp-black:#121212;
+  --sp-dark:#181818;
+  --sp-card:#282828;
+  --sp-card-hover:#3e3e3e;
+  --sp-green:#1db954;
+  --sp-green-dark:#169040;
+  --sp-white:#ffffff;
+  --sp-gray:#b3b3b3;
+  --sp-light-gray:#535353;
+  --sp-pink:#e91e8c;
+  --sp-gold:#f59b23;
+  --radius:8px;
+  --radius-lg:16px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--sp-black);min-height:100vh;font-family:'Montserrat',sans-serif;overflow-x:hidden;color:var(--sp-white);}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:#000}
+::-webkit-scrollbar-thumb{background:#333;border-radius:4px}
+
+/* ══════════════════════════════
+   INTRO / LOCK SCREEN
+══════════════════════════════ */
+#intro{
+  position:fixed;inset:0;z-index:200;
+  background:var(--sp-black);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transition:opacity .7s ease,visibility .7s ease;
+  padding:2rem;
+}
+#intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+
+.intro-logo{
+  display:flex;align-items:center;gap:12px;margin-bottom:3rem;
+}
+.sp-logo-icon{width:36px;height:36px;fill:var(--sp-green)}
+.intro-logo span{font-size:24px;font-weight:700;letter-spacing:-.5px}
+
+.balloon-stage{
+  position:relative;width:min(360px,90vw);height:min(300px,55vw);
+  margin-bottom:2rem;
+}
+
+.balloon-wrap{
+  position:absolute;display:flex;flex-direction:column;align-items:center;
+  cursor:pointer;user-select:none;animation:float linear infinite;
+}
+.balloon-wrap.active-balloon{filter:drop-shadow(0 0 20px rgba(29,185,84,0.7));}
+.balloon-wrap.active-balloon:active{transform:scale(.92)!important}
+.balloon-wrap.inactive-balloon{opacity:0.18;pointer-events:none;}
+.balloon-wrap.popped svg,.balloon-wrap.popped .bstring{opacity:0;transition:opacity .05s}
+.balloon-wrap.popped{pointer-events:none}
+.bstring{width:1px;height:clamp(24px,5vw,50px);background:rgba(255,255,255,0.2);margin-top:-1px;}
+
+@keyframes float{
+  0%{transform:translateY(0) rotate(var(--rot))}
+  25%{transform:translateY(-14px) rotate(calc(var(--rot) - 2deg))}
+  50%{transform:translateY(-6px) rotate(var(--rot))}
+  75%{transform:translateY(-18px) rotate(calc(var(--rot) + 2deg))}
+  100%{transform:translateY(0) rotate(var(--rot))}
+}
+
+.intro-title{
+  font-size:clamp(1.6rem,6vw,2.4rem);font-weight:700;
+  text-align:center;color:var(--sp-white);letter-spacing:-.5px;margin-bottom:.5rem;
+}
+.intro-sub{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--sp-gray);text-align:center;}
+.intro-hint{
+  margin-top:2rem;font-size:11px;letter-spacing:.08em;color:var(--sp-green);
+  animation:blink 2s ease infinite;text-align:center;
+}
+@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+
+/* ══════════════════════════════
+   MAIN LAYOUT — SIDEBAR + CONTENT
+══════════════════════════════ */
+#main{display:none;min-height:100vh;flex-direction:column;}
+#main.show{display:flex;animation:fadeIn .6s ease both}
+
+/* top nav bar */
+.topbar{
+  height:64px;background:var(--sp-black);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px;position:sticky;top:0;z-index:50;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+.topbar-logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:-.3px}
+.topbar-logo svg{width:28px;height:28px;fill:var(--sp-green)}
+.topbar-badge{
+  background:var(--sp-green);color:#000;
+  font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  padding:4px 10px;border-radius:20px;
+}
+
+/* layout body */
+.layout{display:flex;flex:1;overflow:hidden;}
+
+/* sidebar */
+.sidebar{
+  width:240px;flex-shrink:0;background:#000;
+  padding:24px 16px;display:flex;flex-direction:column;gap:24px;
+  overflow-y:auto;
+}
+@media(max-width:700px){.sidebar{display:none}}
+
+.sidebar-section{}
+.sidebar-label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sp-gray);padding:0 8px;margin-bottom:12px;}
+.sidebar-item{
+  display:flex;align-items:center;gap:12px;
+  padding:8px;border-radius:6px;cursor:pointer;
+  transition:background .15s;color:var(--sp-gray);font-size:14px;font-weight:500;
+}
+.sidebar-item:hover{background:rgba(255,255,255,0.06);color:var(--sp-white)}
+.sidebar-item.active{color:var(--sp-white)}
+.sidebar-thumb{
+  width:40px;height:40px;border-radius:4px;overflow:hidden;background:var(--sp-card);flex-shrink:0;
+}
+.sidebar-thumb img{width:100%;height:100%;object-fit:cover}
+.sidebar-thumb-icon{
+  width:40px;height:40px;border-radius:4px;background:linear-gradient(135deg,var(--sp-green),var(--sp-green-dark));
+  display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;
+}
+.sidebar-item-info{}
+.sidebar-item-title{font-size:13px;font-weight:600;color:var(--sp-white);line-height:1.3}
+.sidebar-item-meta{font-size:11px;color:var(--sp-gray)}
+
+/* content area */
+.content{
+  flex:1;overflow-y:auto;background:var(--sp-black);
+  padding-bottom:100px; /* for player bar */
+}
+
+/* ── HERO SECTION ── */
+.hero-section{
+  background:linear-gradient(180deg,#1a5c33 0%,#0f3d22 40%,var(--sp-black) 100%);
+  padding:clamp(2rem,5vw,4rem) clamp(1rem,4vw,2.5rem) 2rem;
+  display:flex;align-items:flex-end;gap:24px;
+  min-height:clamp(200px,35vw,320px);
+}
+.hero-cover{
+  width:clamp(140px,22vw,232px);height:clamp(140px,22vw,232px);
+  border-radius:4px;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,0.6);flex-shrink:0;
+  background:linear-gradient(135deg,#1db954,#0a5c2a);
+  position:relative;
+}
+.hero-cover img{width:100%;height:100%;object-fit:cover;display:block;}
+.hero-cover-fallback{
+  width:100%;height:100%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:8px;
+}
+.hero-cover-fallback span{font-size:clamp(2.5rem,8vw,5rem)}
+.hero-info{}
+.hero-type{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--sp-white);margin-bottom:8px;}
+.hero-title{font-size:clamp(2rem,7vw,5rem);font-weight:900;letter-spacing:-1.5px;line-height:.95;margin-bottom:12px;color:var(--sp-white);}
+.hero-title em{font-style:italic;color:var(--sp-green)}
+.hero-meta{font-size:14px;color:rgba(255,255,255,0.7);display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.hero-dot{color:var(--sp-gray)}
+
+/* ── CONTROLS BAR ── */
+.controls-bar{
+  padding:20px clamp(1rem,4vw,2.5rem);
+  display:flex;align-items:center;gap:16px;
+  position:sticky;top:64px;z-index:40;
+  background:linear-gradient(180deg,rgba(15,61,34,0.8) 0%,rgba(18,18,18,0.95) 100%);
+  backdrop-filter:blur(10px);
+}
+.btn-play-main{
+  width:56px;height:56px;border-radius:50%;border:none;cursor:pointer;
+  background:var(--sp-green);display:flex;align-items:center;justify-content:center;
+  transition:transform .1s,background .15s;flex-shrink:0;
+}
+.btn-play-main:hover{transform:scale(1.07);background:#22d45e}
+.btn-play-main:active{transform:scale(.95)}
+.btn-play-main svg{width:22px;height:22px;fill:#000;margin-left:2px}
+.btn-heart{
+  width:36px;height:36px;border:none;background:none;cursor:pointer;
+  color:var(--sp-green);font-size:22px;transition:transform .15s;
+}
+.btn-heart:hover{transform:scale(1.15)}
+.now-playing-info{margin-left:8px;font-size:13px;color:var(--sp-gray)}
+.now-playing-info span{color:var(--sp-white);font-weight:600}
+
+/* ── SECTION TITLES ── */
+.section{padding:0 clamp(1rem,4vw,2.5rem);margin-bottom:2rem;}
+.section-title{font-size:22px;font-weight:700;letter-spacing:-.3px;margin-bottom:16px;color:var(--sp-white);}
+.section-title a{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sp-gray);float:right;cursor:pointer;}
+
+/* ── TRACKS LIST ── */
+.track-list{display:flex;flex-direction:column;gap:4px;}
+.track-row{
+  display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:16px;
+  padding:8px 16px;border-radius:6px;cursor:pointer;
+  transition:background .1s;
+}
+.track-row:hover{background:rgba(255,255,255,0.07)}
+.track-num{font-size:16px;color:var(--sp-gray);text-align:center;font-variant-numeric:tabular-nums}
+.track-num.playing{color:var(--sp-green);font-size:13px;letter-spacing:.05em;text-transform:uppercase;font-weight:700}
+.track-info{}
+.track-name{font-size:15px;font-weight:600;color:var(--sp-white);margin-bottom:2px;}
+.track-name.playing{color:var(--sp-green)}
+.track-artist{font-size:12px;color:var(--sp-gray)}
+.track-dur{font-size:13px;color:var(--sp-gray);font-variant-numeric:tabular-nums}
+
+/* ── PHOTO CARDS GRID ── */
+.cards-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(min(180px,44vw),1fr));
+  gap:16px;
+}
+.card{
+  background:var(--sp-card);border-radius:var(--radius);
+  padding:16px;cursor:pointer;transition:background .2s;
+  display:flex;flex-direction:column;gap:12px;
+}
+.card:hover{background:var(--sp-card-hover)}
+.card-img{
+  width:100%;aspect-ratio:1;border-radius:4px;overflow:hidden;background:#333;
+}
+.card-img img{width:100%;height:100%;object-fit:cover;display:block;}
+.card-title{font-size:14px;font-weight:700;color:var(--sp-white);line-height:1.3}
+.card-sub{font-size:12px;color:var(--sp-gray);margin-top:2px}
+.card-play-btn{
+  width:40px;height:40px;border-radius:50%;background:var(--sp-green);border:none;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  margin-top:auto;margin-left:auto;opacity:0;transform:translateY(4px);
+  transition:opacity .2s,transform .2s,background .15s;
+}
+.card:hover .card-play-btn{opacity:1;transform:translateY(0)}
+.card-play-btn:hover{background:#22d45e;transform:scale(1.07)!important}
+.card-play-btn svg{width:16px;height:16px;fill:#000;margin-left:2px}
+
+/* ── MESSAGE CARD ── */
+.message-box{
+  background:var(--sp-card);border-radius:var(--radius-lg);
+  padding:clamp(1.5rem,4vw,2.5rem);position:relative;overflow:hidden;
+}
+.message-box::before{
+  content:'"';position:absolute;top:-20px;left:16px;
+  font-size:120px;color:rgba(29,185,84,0.06);font-family:Georgia,serif;line-height:1;pointer-events:none;
+}
+.msg-text{
+  font-size:clamp(15px,3vw,17px);line-height:1.85;color:rgba(255,255,255,0.88);
+  position:relative;z-index:1;font-weight:400;
+}
+.msg-sig{
+  margin-top:1.5rem;font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--sp-green);font-weight:700;
+}
+
+/* ── COUNTDOWN ── */
+.cd-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(6px,2vw,12px);
+}
+.cd-box{
+  background:var(--sp-card);border-radius:var(--radius);
+  padding:clamp(1rem,3vw,1.4rem) 8px;text-align:center;
+  border:1px solid rgba(255,255,255,0.05);
+}
+.cd-num{
+  font-size:clamp(1.8rem,6vw,3rem);font-weight:900;letter-spacing:-1px;
+  color:var(--sp-green);display:block;line-height:1;
+}
+.cd-unit{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--sp-gray);margin-top:6px;display:block;}
+
+/* ── ANNIVERSARY BANNER ── */
+.anni-banner{
+  background:linear-gradient(135deg,#0a5c2a 0%,#1a3a0a 50%,#0a1a3c 100%);
+  border-radius:var(--radius-lg);padding:clamp(1.4rem,4vw,2.5rem);
+  display:flex;align-items:center;gap:20px;
+  border:1px solid rgba(29,185,84,0.2);
+  position:relative;overflow:hidden;
+}
+.anni-banner::before{
+  content:'';position:absolute;top:-40px;right:-40px;
+  width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,rgba(29,185,84,0.12),transparent 70%);
+  pointer-events:none;
+}
+.anni-icon{font-size:clamp(2rem,6vw,3.5rem);flex-shrink:0;}
+.anni-info{}
+.anni-title{font-size:clamp(1.2rem,4vw,1.8rem);font-weight:900;letter-spacing:-.5px;margin-bottom:4px;}
+.anni-sub{font-size:13px;color:rgba(255,255,255,0.6)}
+
+/* ── BOTTOM PLAYER BAR ── */
+.player-bar{
+  position:fixed;bottom:0;left:0;right:0;z-index:100;
+  background:#181818;border-top:1px solid rgba(255,255,255,0.08);
+  height:90px;display:flex;align-items:center;
+  padding:0 clamp(8px,3vw,24px);gap:clamp(8px,3vw,16px);
+}
+
+/* track info */
+.pb-track{display:flex;align-items:center;gap:12px;width:clamp(140px,30%,280px);flex-shrink:0}
+.pb-thumb{
+  width:56px;height:56px;border-radius:4px;overflow:hidden;
+  background:linear-gradient(135deg,var(--sp-green),#0a5c2a);flex-shrink:0;
+  position:relative;
+}
+.pb-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+.pb-thumb.spinning img{animation:spin 4s linear infinite;animation-play-state:paused;}
+.pb-thumb.spinning.playing img{animation-play-state:running;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pb-track-info{}
+.pb-song{font-size:13px;font-weight:600;color:var(--sp-white);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px;}
+.pb-artist{font-size:11px;color:var(--sp-gray)}
+.pb-heart{background:none;border:none;color:var(--sp-green);font-size:16px;cursor:pointer;flex-shrink:0;}
+
+/* center controls */
+.pb-center{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;max-width:600px;}
+.pb-btns{display:flex;align-items:center;gap:clamp(12px,3vw,20px);}
+.pb-btn{background:none;border:none;color:var(--sp-gray);cursor:pointer;font-size:18px;transition:color .15s;display:flex;align-items:center;}
+.pb-btn:hover{color:var(--sp-white)}
+.pb-btn svg{width:20px;height:20px;fill:currentColor;}
+.pb-btn-play{
+  width:36px;height:36px;border-radius:50%;background:var(--sp-white);border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:transform .1s;
+}
+.pb-btn-play:hover{transform:scale(1.07)}
+.pb-btn-play svg{width:14px;height:14px;fill:#000;margin-left:1.5px}
+
+.pb-progress{width:100%;display:flex;align-items:center;gap:8px;}
+.pb-time{font-size:11px;color:var(--sp-gray);font-variant-numeric:tabular-nums;white-space:nowrap;}
+.pb-track-bar{
+  flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,0.13);
+  cursor:pointer;position:relative;
+}
+.pb-track-bar:hover .pb-fill{background:#22d45e}
+.pb-fill{height:100%;border-radius:4px;background:var(--sp-green);width:0%;transition:width .2s linear;}
+
+/* vol */
+.pb-vol{display:flex;align-items:center;gap:8px;width:clamp(80px,20%,160px);flex-shrink:0;justify-content:flex-end;}
+.pb-vol-icon{font-size:16px;color:var(--sp-gray)}
+.pb-vol-bar{
+  width:80px;height:4px;border-radius:4px;background:rgba(255,255,255,0.13);
+  cursor:pointer;position:relative;
+}
+.pb-vol-fill{height:100%;border-radius:4px;background:var(--sp-green);width:80%;}
+
+/* petals */
+.petals-bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.petal{position:absolute;top:-60px;opacity:0;animation:fall linear infinite;font-size:12px;}
+@keyframes fall{
+  0%{transform:translateY(0) rotate(0deg);opacity:0}
+  10%{opacity:.4}90%{opacity:.15}
+  100%{transform:translateY(110vh) rotate(600deg) translateX(30px);opacity:0}
+}
+
+/* pop burst */
+.pop-burst{position:fixed;pointer-events:none;z-index:300}
+.shockwave{position:fixed;pointer-events:none;z-index:299;border-radius:50%;border:2px solid rgba(29,185,84,0.8);transform:translate(-50%,-50%);animation:shock .5s ease-out forwards;}
+@keyframes shock{0%{width:10px;height:10px;opacity:1}100%{width:150px;height:150px;opacity:0}}
+
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.typing-cursor::after{content:'|';color:var(--sp-green);animation:cblink .7s step-end infinite}
+@keyframes cblink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* eq bars */
+.eq{display:flex;align-items:flex-end;gap:2px;height:14px;}
+.eq-b{width:3px;border-radius:2px;background:var(--sp-green);animation:eqA linear infinite;animation-play-state:paused;}
+.eq-b:nth-child(1){animation-duration:.7s;height:40%}
+.eq-b:nth-child(2){animation-duration:.5s;height:80%;animation-delay:.1s}
+.eq-b:nth-child(3){animation-duration:.9s;height:55%;animation-delay:.2s}
+.eq-b:nth-child(4){animation-duration:.6s;height:90%;animation-delay:.05s}
+.eq-b:nth-child(5){animation-duration:.8s;height:45%;animation-delay:.15s}
+.eq.playing .eq-b{animation-play-state:running}
+@keyframes eqA{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.2)}}
+</style>
+</head>
+<body>
+
+<audio id="bgAudio" loop preload="auto">
+  <source src="Swear It Again.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ══════════ INTRO ══════════ -->
+<div id="intro">
+  <div class="intro-logo">
+    <svg class="sp-logo-icon" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+    <span>My Spotify</span>
+  </div>
+
+  <div class="balloon-stage" id="balloonStage"></div>
+
+  <div class="intro-title">Hi Love, Happy Birthday! 🌸</div>
+  <div class="intro-sub">June 8 · 2nd Anniversary</div>
+  <div class="intro-hint">▶ Pop the glowing green balloon to play</div>
+</div>
+
+<!-- ══════════ MAIN ══════════ -->
+<div id="main">
+  <div class="petals-bg" id="petals"></div>
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="topbar-logo">
+      <svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+      Reginefy
+    </div>
+    <div class="topbar-badge">🌸 Special Playlist</div>
+  </div>
+
+  <div class="layout">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Your Library</div>
+        <div class="sidebar-item active">
+          <div class="sidebar-thumb-icon">🌸</div>
+          <div class="sidebar-item-info">
+            <div class="sidebar-item-title">Birthday Feels</div>
+            <div class="sidebar-item-meta">Playlist · June 8</div>
+          </div>
+        </div>
+        <div class="sidebar-item">
+          <div class="sidebar-thumb-icon">💕</div>
+          <div class="sidebar-item-info">
+            <div class="sidebar-item-title">2 Years of Us</div>
+            <div class="sidebar-item-meta">Playlist · Anniversary</div>
+          </div>
+        </div>
+        <div class="sidebar-item">
+          <div class="sidebar-thumb">
+            <img src="couple.jpg" alt="us" onerror="this.style.display='none'"/>
+          </div>
+          <div class="sidebar-item-info">
+            <div class="sidebar-item-title">Our Song</div>
+            <div class="sidebar-item-meta">Westlife</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-section" style="margin-top:auto">
+        <div style="padding:8px;font-size:11px;color:var(--sp-light-gray);line-height:1.6;">
+          Made with 💚 for Regine<br/>June 8, 2024
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content" id="contentArea">
+
+      <!-- Hero -->
+      <div class="hero-section">
+        <div class="hero-cover">
+          <img src="couple.jpg" alt="Us" onerror="this.parentElement.innerHTML='<div class=hero-cover-fallback><span>🌸</span></div>'"/>
+        </div>
+        <div class="hero-info">
+          <div class="hero-type">Special Playlist</div>
+          <h1 class="hero-title"><span id="heroName" class="typing-cursor"></span><br><em id="heroSub"></em></h1>
+          <div class="hero-meta">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--sp-green)"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+            Reginefy
+            <span class="hero-dot">·</span>
+            <span>1 song · 3 min 40 sec</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="controls-bar">
+        <button class="btn-play-main" id="mainPlayBtn">
+          <svg id="mainPlayIco" viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+          <svg id="mainPauseIco" viewBox="0 0 24 24" style="display:none"><rect x="5" y="3" width="4" height="18" rx="1"/><rect x="15" y="3" width="4" height="18" rx="1"/></svg>
+        </button>
+        <button class="btn-heart">♥</button>
+        <div class="eq" id="eqMain"><div class="eq-b"></div><div class="eq-b"></div><div class="eq-b"></div><div class="eq-b"></div><div class="eq-b"></div></div>
+        <div class="now-playing-info" id="nowPlayingInfo" style="display:none">Playing: <span>Swear It Again — Westlife</span></div>
+      </div>
+
+      <!-- Track list -->
+      <div class="section">
+        <div class="section-title">🎵 Tracklist</div>
+        <div class="track-list">
+          <div class="track-row" id="trackRow" onclick="togglePlay()">
+            <div class="track-num playing" id="trackNum">
+              <div class="eq" id="eqTrack" style="width:16px"><div class="eq-b"></div><div class="eq-b"></div><div class="eq-b"></div></div>
+            </div>
+            <div class="track-info">
+              <div class="track-name playing">Swear It Again</div>
+              <div class="track-artist">Westlife · Radio Edit</div>
+            </div>
+            <div class="track-dur">3:40</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Photo cards -->
+      <div class="section">
+        <div class="section-title">📸 Our Memories</div>
+        <div class="cards-grid">
+          <div class="card">
+            <div class="card-img"><img src="love.jpg" alt="Love" onerror="this.parentElement.innerHTML='<div style=&quot;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:3rem;background:#282828&quot;>💕</div>'"/></div>
+            <div>
+              <div class="card-title" id="photoLbl1"></div>
+              <div class="card-sub">Favorite memory</div>
+            </div>
+            <button class="card-play-btn" onclick="togglePlay()"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></button>
+          </div>
+          <div class="card">
+            <div class="card-img"><img src="birthday.jpg" alt="Birthday" onerror="this.parentElement.innerHTML='<div style=&quot;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:3rem;background:#282828&quot;>🌸</div>'"/></div>
+            <div>
+              <div class="card-title" id="photoLbl2"></div>
+              <div class="card-sub">Today's vibe</div>
+            </div>
+            <button class="card-play-btn" onclick="togglePlay()"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Anniversary banner -->
+      <div class="section">
+        <div class="anni-banner">
+          <div class="anni-icon">🎉</div>
+          <div class="anni-info">
+            <div class="anni-title" id="dc2title"></div>
+            <div class="anni-sub" id="dc2sub"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Message -->
+      <div class="section">
+        <div class="section-title">💌 A Message for You</div>
+        <div class="message-box">
+          <p class="msg-text" id="msgText"></p>
+          <p class="msg-sig">— With love, always 💚</p>
+        </div>
+      </div>
+
+      <!-- Countdown -->
+      <div class="section">
+        <div class="section-title" id="cdLabel"></div>
+        <div class="cd-grid">
+          <div class="cd-box"><span class="cd-num" id="cdD">—</span><span class="cd-unit">Days</span></div>
+          <div class="cd-box"><span class="cd-num" id="cdH">—</span><span class="cd-unit">Hours</span></div>
+          <div class="cd-box"><span class="cd-num" id="cdM">—</span><span class="cd-unit">Minutes</span></div>
+          <div class="cd-box"><span class="cd-num" id="cdS">—</span><span class="cd-unit">Seconds</span></div>
+        </div>
+      </div>
+
+      <div style="padding:0 clamp(1rem,4vw,2.5rem);margin-bottom:3rem;text-align:center;font-size:12px;color:var(--sp-light-gray);letter-spacing:.08em;">
+        ♥ &nbsp; June 8 · Birthday & 2nd Anniversary · Made with love &nbsp; ♥
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Player Bar -->
+  <div class="player-bar">
+    <!-- left: track info -->
+    <div class="pb-track">
+      <div class="pb-thumb spinning" id="pbThumb">
+        <img src="couple.jpg" alt="cover" onerror="this.style.display='none'"/>
+      </div>
+      <div class="pb-track-info">
+        <div class="pb-song">Swear It Again</div>
+        <div class="pb-artist">Westlife</div>
+      </div>
+      <button class="pb-heart">♥</button>
+    </div>
+
+    <!-- center: controls + progress -->
+    <div class="pb-center">
+      <div class="pb-btns">
+        <button class="pb-btn" title="Shuffle">
+          <svg viewBox="0 0 24 24"><path d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l1.96 1.96-1.42 1.41 2.83 2.83 1.42-1.42L21 10.5V4h-6.5zm.33 9.41l-1.42 1.42 2.83 2.83-1.96 1.96H20v-6.5l-1.96 1.96-3.21-3.67zM4 18.59L9.17 13.42l-1.42-1.41L2.59 17.17 4 18.59z"/></svg>
+        </button>
+        <button class="pb-btn" title="Previous">
+          <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+        </button>
+        <button class="pb-btn-play" id="pbPlayBtn" onclick="togglePlay()">
+          <svg id="pbPlayIco" viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+          <svg id="pbPauseIco" viewBox="0 0 24 24" style="display:none"><rect x="5" y="3" width="4" height="18" rx="1"/><rect x="15" y="3" width="4" height="18" rx="1"/></svg>
+        </button>
+        <button class="pb-btn" title="Next">
+          <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+        </button>
+        <button class="pb-btn" title="Repeat">
+          <svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>
+        </button>
+      </div>
+      <div class="pb-progress">
+        <span class="pb-time" id="pbTimeCur">0:00</span>
+        <div class="pb-track-bar" id="pbBar">
+          <div class="pb-fill" id="pbFill"></div>
+        </div>
+        <span class="pb-time" id="pbTimeTot">0:00</span>
+      </div>
+    </div>
+
+    <!-- right: volume -->
+    <div class="pb-vol">
+      <span class="pb-vol-icon">🔊</span>
+      <div class="pb-vol-bar" id="pbVolBar">
+        <div class="pb-vol-fill" id="pbVolFill"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ─── AUDIO ─── */
+const audio=document.getElementById('bgAudio');
+audio.volume=0.8;
+let isPlaying=false;
+
+function fmt(s){if(!s||isNaN(s))return'0:00';const m=Math.floor(s/60),sec=Math.floor(s%60);return m+':'+(sec<10?'0':'')+sec;}
+
+function setPlaying(v){
+  isPlaying=v;
+  const pbThumb=document.getElementById('pbThumb');
+  // pb icons
+  document.getElementById('pbPlayIco').style.display=v?'none':'block';
+  document.getElementById('pbPauseIco').style.display=v?'block':'none';
+  // main icons
+  document.getElementById('mainPlayIco').style.display=v?'none':'block';
+  document.getElementById('mainPauseIco').style.display=v?'block':'none';
+  // eq
+  const eqs=[document.getElementById('eqMain'),document.getElementById('eqTrack')];
+  eqs.forEach(e=>{if(e){v?e.classList.add('playing'):e.classList.remove('playing');}});
+  // pb thumb spin
+  if(pbThumb){v?pbThumb.classList.add('playing'):pbThumb.classList.remove('playing');}
+  // now playing info
+  const npi=document.getElementById('nowPlayingInfo');
+  if(npi)npi.style.display=v?'flex':'none';
+}
+
+function togglePlay(){
+  if(isPlaying){audio.pause();}
+  else{audio.play().then(()=>setPlaying(true)).catch(()=>{});}
+}
+
+document.getElementById('mainPlayBtn').addEventListener('click',togglePlay);
+
+audio.addEventListener('play',()=>setPlaying(true));
+audio.addEventListener('pause',()=>setPlaying(false));
+audio.addEventListener('loadedmetadata',()=>{
+  document.getElementById('pbTimeTot').textContent=fmt(audio.duration);
+});
+audio.addEventListener('timeupdate',()=>{
+  if(!audio.duration)return;
+  const pct=(audio.currentTime/audio.duration)*100;
+  document.getElementById('pbFill').style.width=pct+'%';
+  document.getElementById('pbTimeCur').textContent=fmt(audio.currentTime);
+});
+
+// progress bar click
+document.getElementById('pbBar').addEventListener('click',e=>{
+  if(!audio.duration)return;
+  const r=e.currentTarget.getBoundingClientRect();
+  audio.currentTime=((e.clientX-r.left)/r.width)*audio.duration;
+});
+// vol bar click
+document.getElementById('pbVolBar').addEventListener('click',e=>{
+  const r=e.currentTarget.getBoundingClientRect();
+  audio.volume=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));
+  document.getElementById('pbVolFill').style.width=(audio.volume*100)+'%';
+});
+
+/* ─── BALLOONS ─── */
+const balloonData=[
+  {x:'10%',y:'15%',color:'#1db954',accent:'#22d45e',size:68,rot:'-5deg',delay:'0s',dur:'4.2s'},
+  {x:'38%',y:'6%', color:'#535353',accent:'#777',size:78,rot:'4deg', delay:'.4s',dur:'3.8s'},
+  {x:'64%',y:'20%',color:'#535353',accent:'#777',size:62,rot:'-8deg',delay:'.8s',dur:'4.6s'},
+  {x:'8%', y:'54%',color:'#535353',accent:'#777',size:70,rot:'6deg', delay:'.2s',dur:'5s'},
+  {x:'60%',y:'50%',color:'#535353',accent:'#777',size:58,rot:'-3deg',delay:'.6s',dur:'3.6s'},
+  {x:'30%',y:'62%',color:'#535353',accent:'#777',size:66,rot:'3deg', delay:'1s',  dur:'4.4s'},
+];
+
+const stage=document.getElementById('balloonStage');
+const isMobile=window.innerWidth<480;
+const specialIdx=0; // first balloon is always green/special
+
+balloonData.forEach((b,idx)=>{
+  const wrap=document.createElement('div');
+  const sz=Math.round(b.size*(isMobile?.72:1));
+  const isSpecial=(idx===specialIdx);
+  wrap.className='balloon-wrap '+(isSpecial?'active-balloon':'inactive-balloon');
+  wrap.style.cssText=`left:${b.x};top:${b.y};--rot:${b.rot};animation-duration:${b.dur};animation-delay:${b.delay}`;
+
+  if(isSpecial){
+    wrap.innerHTML=`<svg width="${sz}" height="${Math.round(sz*1.25)}" viewBox="0 0 80 100">
+      <ellipse cx="40" cy="42" rx="36" ry="40" fill="#1db954"/>
+      <ellipse cx="30" cy="24" rx="9" ry="6" fill="#22d45e" opacity=".5"/>
+      <path d="M40 82 Q38 88 42 94 Q44 97 40 100 Q36 97 38 94 Q42 88 40 82" fill="#1db954" opacity=".7"/>
+      <ellipse cx="40" cy="42" rx="36" ry="40" fill="none" stroke="#22d45e" stroke-width="3" opacity=".5">
+        <animate attributeName="stroke-opacity" values=".4;1;.4" dur="1.4s" repeatCount="indefinite"/>
+      </ellipse>
+      <text x="40" y="48" text-anchor="middle" font-size="22" fill="#000">▶</text>
+    </svg><div class="bstring"></div>`;
+    wrap.addEventListener('click',function(e){
+      if(wrap.classList.contains('popped'))return;
+      wrap.classList.add('popped');
+      popBurst(e.clientX,e.clientY);
+      shockwave(e.clientX,e.clientY);
+      audio.load();
+      const pp=audio.play();
+      if(pp!==undefined){pp.then(()=>setPlaying(true)).catch(()=>setPlaying(false));}
+      setTimeout(openMain,480);
+    });
+  } else {
+    wrap.innerHTML=`<svg width="${sz}" height="${Math.round(sz*1.25)}" viewBox="0 0 80 100">
+      <ellipse cx="40" cy="42" rx="36" ry="40" fill="${b.color}" opacity=".5"/>
+      <ellipse cx="30" cy="24" rx="9" ry="6" fill="${b.accent}" opacity=".2"/>
+      <path d="M40 82 Q38 88 42 94 Q44 97 40 100 Q36 97 38 94 Q42 88 40 82" fill="${b.color}" opacity=".5"/>
+    </svg><div class="bstring"></div>`;
+  }
+  stage.appendChild(wrap);
+});
+
+function openMain(){
+  document.getElementById('intro').classList.add('hide');
+  setTimeout(()=>{
+    document.getElementById('main').classList.add('show');
+    startPetals();
+    startTypewriter();
+  },600);
+}
+
+function popBurst(x,y){
+  const cols=['#1db954','#22d45e','#169040','#fff','#b3b3b3'];
+  const burst=document.createElement('div');burst.className='pop-burst';
+  burst.style.cssText=`left:${x}px;top:${y}px`;
+  for(let i=0;i<28;i++){
+    const p=document.createElement('div');
+    const ang=Math.random()*360,dist=70+Math.random()*100,sz=3+Math.random()*9;
+    p.style.cssText=`position:absolute;width:${sz}px;height:${sz}px;border-radius:${Math.random()>.5?'50%':'2px'};background:${cols[Math.floor(Math.random()*cols.length)]}`;
+    p.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${Math.cos(ang*Math.PI/180)*dist}px,${Math.sin(ang*Math.PI/180)*dist}px) scale(0)`,opacity:0}],{duration:500+Math.random()*400,easing:'ease-out',fill:'forwards'});
+    burst.appendChild(p);
+  }
+  document.body.appendChild(burst);setTimeout(()=>burst.remove(),1200);
+}
+function shockwave(x,y){
+  for(let i=0;i<3;i++){
+    const r=document.createElement('div');r.className='shockwave';
+    r.style.left=x+'px';r.style.top=y+'px';r.style.animationDelay=(i*100)+'ms';
+    document.body.appendChild(r);setTimeout(()=>r.remove(),700);
+  }
+}
+
+/* ─── PETALS ─── */
+function startPetals(){
+  const pc=document.getElementById('petals');
+  const syms=['✿','❀','✾','❁','♪','♫'];
+  for(let i=0;i<18;i++){
+    const p=document.createElement('div');p.className='petal';
+    p.textContent=syms[Math.floor(Math.random()*syms.length)];
+    p.style.cssText=`left:${Math.random()*100}vw;font-size:${8+Math.random()*10}px;animation-duration:${10+Math.random()*12}s;animation-delay:${Math.random()*18}s;color:${Math.random()>.5?'var(--sp-green)':'#535353'}`;
+    pc.appendChild(p);
+  }
+}
+
+/* ─── COUNTDOWN ─── */
+function tick(){
+  const now=new Date();
+  const yr=now.getMonth()>5||(now.getMonth()===5&&now.getDate()>=8)?now.getFullYear()+1:now.getFullYear();
+  const tgt=new Date(yr,5,8,0,0,0),diff=tgt-now;
+  if(diff<=0){
+    ['cdD','cdH','cdM','cdS'].forEach((id,i)=>{document.getElementById(id).textContent=['🎂','🎉','🌸','✦'][i]});
+    return;
+  }
+  document.getElementById('cdD').textContent=String(Math.floor(diff/86400000)).padStart(2,'0');
+  document.getElementById('cdH').textContent=String(Math.floor((diff%86400000)/3600000)).padStart(2,'0');
+  document.getElementById('cdM').textContent=String(Math.floor((diff%3600000)/60000)).padStart(2,'0');
+  document.getElementById('cdS').textContent=String(Math.floor((diff%60000)/1000)).padStart(2,'0');
+}
+tick();setInterval(tick,1000);
+
+/* ─── TYPEWRITER ─── */
+const queue=[];let running=false;
+function typeEl(el,text,speed,cb){
+  el.textContent='';el.classList.add('typing-cursor');let i=0;
+  (function next(){
+    if(i<text.length){el.textContent+=text[i++];setTimeout(next,speed+Math.random()*speed*.4);}
+    else{el.classList.remove('typing-cursor');if(cb)cb();}
+  })();
+}
+function addQ(el,text,speed){queue.push({el,text,speed});if(!running)runQ();}
+function runQ(){if(!queue.length){running=false;return;}running=true;const{el,text,speed}=queue.shift();typeEl(el,text,speed,()=>setTimeout(runQ,60));}
+
+function startTypewriter(){
+  const texts=[
+    {id:'heroName',text:'Hi love',speed:90},
+    {id:'heroSub',text:'Happy Birthday & Happy Anniversary',speed:55},
+    {id:'photoLbl1',text:'Your smile, my world',speed:50},
+    {id:'photoLbl2',text:'Us, together always',speed:50},
+    {id:'dc2title',text:'2 Years Together 🎉',speed:10},
+    {id:'dc2sub',text:'June 8 · Our 2nd Anniversary · Keep going forever',speed:10},
+    {id:'msgText',text:"hi love gusto kolang sabihin na 2 years na us and, sana mag tagal pa tayo, hanggang sa pag tanda natin and sana maging masaya ka sa birthday mo, kahit lagi ka nalng galit, and goodluck to your journey kase mag wowork kana, makakatulong kana din sa pamilya mo and yun lang, happy birthday again love mwaaamwmaaaa!!! Iloveyousm love",speed:8},
+    {id:'cdLabel',text:'⏳ Counting down to June 8',speed:10},
+  ];
+  setTimeout(()=>texts.forEach(t=>{const el=document.getElementById(t.id);if(el)addQ(el,t.text,t.speed);}),500);
+}
+</script>
+</body>
+</html>
